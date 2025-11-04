@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Epic Single Button</title>
+<style>
+  /* Full-screen animated gradient background */
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(270deg, #ff6ec4, #7873f5, #42e695, #3bb2b8);
+    background-size: 800% 800%;
+    animation: gradientMove 20s ease infinite;
+    overflow: hidden;
+  }
+
+  @keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* Center button styling with neon/glow and subtle pulse */
+  .center-btn {
+    padding: 25px 70px;
+    font-size: 2.2rem;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid #fff;
+    border-radius: 15px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    position: relative;
+    transition: 0.3s;
+    box-shadow: 0 0 20px rgba(255,255,255,0.3), 0 0 40px rgba(66,230,149,0.5), 0 0 60px rgba(120,115,245,0.5);
+    animation: pulse 2.5s infinite;
+  }
+
+  @keyframes pulse {
+    0% { transform: scale(1); box-shadow: 0 0 20px rgba(255,255,255,0.3), 0 0 40px rgba(66,230,149,0.5), 0 0 60px rgba(120,115,245,0.5); }
+    50% { transform: scale(1.05); box-shadow: 0 0 30px rgba(255,255,255,0.5), 0 0 50px rgba(66,230,149,0.7), 0 0 80px rgba(120,115,245,0.7); }
+    100% { transform: scale(1); box-shadow: 0 0 20px rgba(255,255,255,0.3), 0 0 40px rgba(66,230,149,0.5), 0 0 60px rgba(120,115,245,0.5); }
+  }
+
+  /* Glitch hover effect */
+  .center-btn::before,
+  .center-btn::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 15px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .center-btn:hover::before {
+    animation: glitchTop 0.5s infinite;
+    opacity: 0.6;
+    background: linear-gradient(45deg, #ff6ec4, #42e695, #7873f5);
+    mix-blend-mode: screen;
+  }
+
+  .center-btn:hover::after {
+    animation: glitchBottom 0.5s infinite;
+    opacity: 0.6;
+    background: linear-gradient(-45deg, #ff6ec4, #42e695, #7873f5);
+    mix-blend-mode: screen;
+  }
+
+  @keyframes glitchTop {
+    0% { clip: rect(0, 9999px, 0, 0); transform: translate(0, 0); }
+    20% { clip: rect(0, 9999px, 10px, 0); transform: translate(-2px, -2px); }
+    40% { clip: rect(0, 9999px, 20px, 0); transform: translate(2px, 2px); }
+    60% { clip: rect(0, 9999px, 15px, 0); transform: translate(-1px, 1px); }
+    80% { clip: rect(0, 9999px, 25px, 0); transform: translate(1px, -1px); }
+    100% { clip: rect(0, 9999px, 0, 0); transform: translate(0, 0); }
+  }
+
+  @keyframes glitchBottom {
+    0% { clip: rect(0, 9999px, 0, 0); transform: translate(0, 0); }
+    20% { clip: rect(10px, 9999px, 30px, 0); transform: translate(2px, 2px); }
+    40% { clip: rect(5px, 9999px, 20px, 0); transform: translate(-2px, -2px); }
+    60% { clip: rect(15px, 9999px, 25px, 0); transform: translate(1px, -1px); }
+    80% { clip: rect(20px, 9999px, 35px, 0); transform: translate(-1px, 1px); }
+    100% { clip: rect(0, 9999px, 0, 0); transform: translate(0, 0); }
+  }
+</style>
+</head>
+<body>
+
+<button class="center-btn">Click Me</button>
+<script>
+document.querySelector('.center-btn').addEventListener('click', () => {
+  window.open(
+    'https://spew13.github.io',
+    'popup1',
+    'width=1000,height=700,resizable=yes,scrollbars=yes,status=no'
+  );
+});
+</script>
+
+</body>
+</html>
